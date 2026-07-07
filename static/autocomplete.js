@@ -3,13 +3,21 @@ document.addEventListener("DOMContentLoaded", function () {
     input.addEventListener("keyup", function(e) {
         let html = ''
         if (input.value) {
-            for (const row of companies) {
-                if (row["name"].startsWith(input.value)) {
-                    html += `<li>${row["name"]}</li>`
+            let val = input.value.toLowerCase();
+            for (const name in companies) {
+                if (name.toLowerCase().startsWith(val)) {
+                    html += `<li>${name} - ${companies[name]}</li>`
                 }
             }
         }
-        list = document.querySelector(".list").innerHTML = html
+        document.querySelector(".list").innerHTML = html;
+        let items = document.querySelectorAll(".list li");
+        for (let item of items) {
+            item.addEventListener("click", function() {
+                input.value = this.innerText.split(" - ")[1];
+                document.querySelector(".list").innerHTML = '';
+            });
+        }
     });
 });
 

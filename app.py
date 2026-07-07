@@ -1,7 +1,34 @@
 import os
+import sqlite3
 
+# Try to import CS50's SQL helper; if unavailable, provide a lightweight fallback
+try:
+    from cs50 import SQL # type: ignore
+except Exception:
+    class SQL:
+        def __init__(self, url):
+            # expect url like sqlite:///finance.db
+            if url.startswith("sqlite:///"):
+                path = url.replace("sqlite:///", "")
+            else:
+                path = url
+            self.conn = sqlite3.connect(path, check_same_thread=False)
+            self.conn.row_factory = sqlite3.Row
 
-from cs50 import SQL
+        def execute(self, query, *args):
+            cur = self.conn.cursor()
+            cur.execute(query, args)
+            # Commit for modifying queries
+            if query.lstrip().upper().startswith(("INSERT", "UPDATE", "DELETE", "CREATE", "DROP", "ALTER")):
+                self.conn.commit()
+            # For SELECT, return list of dicts
+            if query.lstrip().upper().startswith("SELECT"):
+                rows = cur.fetchall()
+                return [dict(row) for row in rows]
+            # For INSERT, return lastrowid like cs50.SQL
+            if query.lstrip().upper().startswith("INSERT"):
+                return cur.lastrowid
+            return []
 from flask import Flask, flash, redirect, render_template, request, session
 from flask_session import Session
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -87,11 +114,10 @@ def buy():
             db.execute("UPDATE portfolios SET shares = ? WHERE user_id = ? AND stock = ?",
                        current_shares[0]["shares"] + shares, current_user, symbol)
         else:
-            db.execute("INSERT INTO portfolios (user_id, stock, shares) VALUES (?, ?, ?)",
-                       current_user, symbol.upper(), shares)
+            db.execute("INSERT INTO portfolios (user_id, stock, shares) VALUES (?, ?, ?)", current_user, symbol, shares)
         return redirect("/")
     else:
-        return render_template("buy.html", companies)
+        return render_template("buy.html", companies=companies)
 
 
 @app.route("/history")
@@ -229,3 +255,5 @@ def sell():
             return apology("You don't have any shares to sell")
         return render_template("sell.html", portfolio=portfolio)
 
+if __name__ == "__main__":
+    app.run(debug=True)

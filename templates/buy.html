@@ -4,6 +4,9 @@
     Buy
 {% endblock %}
 
+<script>
+    const companies = {{ companies | tojson }};
+</script>
 <script src="/static/autocomplete.js"></script>
 
 {% block main %}
