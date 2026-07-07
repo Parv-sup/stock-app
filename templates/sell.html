@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Sell
+{% endblock %}
+
+{% block main %}
+    <form action="/sell" method="post">
+        <select name='stock' class="form-select mb-3 form-select-lg">
+            <option selected disabled value="">SELECT STOCK TO SELL</option>
+            {% for row in portfolio %}
+                <option value = '{{ row["stock"] }}'>{{ row["stock"] }}</option>
+            {% endfor %}
+        </select>
+        <div class="mb-3 form-floating mx-auto" style="max-width: 300px;">
+            <input autocomplete="off" class="form-control" id="shares" name="shares" placeholder="Number Of Shares To Sell" type="text">
+            <label for="symbol">Number Of Shares To Sell</label>
+        </div>
+        <button type="submit" class="btn btn-primary">SELL</button>
+    </form>
+{% endblock %}

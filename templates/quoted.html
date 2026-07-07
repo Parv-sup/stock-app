@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Quote
+{% endblock %}
+{% block main %}
+    <table class="table table-info table-striped table-bordered table-hover">
+        <thead>
+            <tr>
+                {% for info in quote %}
+                    <th>{{ info.upper() }}</th>
+                {%endfor%}
+            </tr>
+        </thead>
+        <tr>
+            {%for info in quote%}
+                <td>{{ quote[info] }}</td>
+            {% endfor %}
+        </tr>
+    </table>
+{% endblock %}
+

@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Quote
+{% endblock %}
+
+{% block main %}
+    <form action="/quote" method="post">
+        <div class="mb-3 form-floating mx-auto" style="max-width: 300px;">
+            <input id="symbol" name="symbol" type="text" class="form-control" placeholder="Symbol Of The Stock" autocomplete="off" autofocus>
+            <label for="symbol">Symbol Of Stock</label>
+        </div>
+        <button class="btn btn-primary" type="submit">Quote</button>
+    </form>
+{% endblock %}

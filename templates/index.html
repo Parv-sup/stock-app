@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Portfolio
+{% endblock %}
+
+{% block main %}
+    {% if portfolio %}
+        <table class="table">
+            <thead>
+                <tr class="table-danger">
+                    <th>STOCK</th>
+                    <th>SHARES</th>
+                    <th>PRICE</th>
+                    <th>VALUE</th>
+                    <th>BALANCE</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in portfolio %}
+                    <tr>
+                        <td class="table-success">{{ row["stock"] }}</td>
+                        <td class="table-success">{{ row["shares"] }}</td>
+                        <td class="table-success">{{ stock_prices[row["stock"]] | usd}}</td>
+                        <td class="table-success">{{ (stock_prices[row["stock"]] * row["shares"]) | usd }}</td>
+                        {% if loop.first %}
+                            <td class="balance table-info" rowspan="{{ portfolio|length }}">{{ balance | usd }}</td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+                <tr><td colspan="5" class="table-dark"></td></tr>
+                <tr class="table-warning">
+                    <th >GRAND TOTAL: </th>
+                    <td></td>
+                    <td class="total">{{ total | usd }}</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    {% else %}
+        <h2>You haven't purchased any shares</h2>
+    {% endif %}
+{% endblock %}

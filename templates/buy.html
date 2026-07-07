@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Buy
+{% endblock %}
+
+<script src="/static/autocomplete.js"></script>
+
+{% block main %}
+    <form action="/buy" method="post">
+        <div class="mb-3 form-floating mx-auto" style="max-width: 300px;">
+            <input autocomplete="off" autofocus class="form-control input" id="symbol" name="symbol" placeholder="Symbol Of The Stock" type="text">
+            <label for="symbol">Symbol Of Stock</label>
+            <ul class="list">
+
+            </ul>
+        </div>
+        <div class="mb-3 form-floating mx-auto" style="max-width: 300px;">
+            <input autocomplete="off" class="form-control" id="shares" name="shares" placeholder="Number Of Shares" type="text">
+            <label for="symbol">Number Of Shares</label>
+        </div>
+        <button class="btn btn-primary" type="submit">BUY</button>
+    </form>
+{% endblock %}
